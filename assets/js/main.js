@@ -410,12 +410,14 @@
 	gsap.ticker.add(updatePosition);
 
 	$(".parallax-wrap").mouseenter(function (e) {
+		if (window.innerWidth < 992) return;
 		gsap.to(this, { duration: 0.3, scale: 2 });
 		gsap.to($(this).children(), { duration: 0.3, scale: 0.5 });
 		active = true;
 	});
 
 	$(".parallax-wrap").mouseleave(function (e) {
+		if (window.innerWidth < 992) return;
 		gsap.to(this, { duration: 0.3, scale: 1 });
 		gsap.to($(this).children(), { duration: 0.3, scale: 1, x: 0, y: 0 });
 		active = false;
@@ -429,6 +431,7 @@
 
 
 	$(".parallax-wrap").mousemove(function (e) {
+		if (window.innerWidth < 992) return;
 		parallaxCursorBtn(e, this, 2);
 		callParallaxBtn(e, this);
 	});

@@ -207,6 +207,17 @@
 /* --------------------------------------------------------------------------
    2. Services Accordion Customized Layout & Expand States
    -------------------------------------------------------------------------- */
+.tp-services-accordion {
+  margin-top: 30px;
+}
+
+@media (max-width: 991px) {
+  .tp-services-accordion {
+    margin-top: 50px !important;
+    padding-left: 0 !important;
+  }
+}
+
 .tp-services-accordion-border {
   position: absolute;
   left: -30px;

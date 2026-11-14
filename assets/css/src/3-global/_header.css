@@ -88,20 +88,22 @@
 }
 
 /* Theme-specific logo switching (Clean asset rendering, no invert artifacts) */
+/* Default / Dark theme: show white-text logo (logo-light), hide black-text logo (logo-dark) */
 .header-logo-link .logo-main.logo-light {
-  display: none !important;
+  display: block !important;
 }
 
 .header-logo-link .logo-main.logo-dark {
-  display: block !important;
-}
-
-html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-dark {
   display: none !important;
 }
 
-html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
+/* Light theme: show black-text logo (logo-dark), hide white-text logo (logo-light) */
+html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-dark {
   display: block !important;
+}
+
+html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
+  display: none !important;
 }
 
 /* Compact monogram icon mark for scrolled dock */
@@ -444,7 +446,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   display: none;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
   .header-area {
     top: 0.65rem;
     height: 52px;
@@ -472,16 +474,63 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
     display: none !important;
   }
 
+  /* Ensure logo is always clearly visible on mobile & tablet even when scrolled */
+  .header-area.is-scrolled .logo-main,
+  .header-area.is-scrolled .header-logo-link .logo-main,
   .header-logo-link .logo-main {
-    display: block !important;
-    max-width: 130px !important;
     opacity: 1 !important;
     visibility: visible !important;
-    height: 34px;
+    max-width: 130px !important;
+    width: auto !important;
+    height: 34px !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
   }
 
+  .header-area.is-scrolled .logo-icon,
+  .header-area.is-scrolled .header-logo-link .logo-icon,
   .header-logo-link .logo-icon {
     display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    max-width: 0 !important;
+  }
+
+  /* Dark theme (default): show white logo */
+  .header-area.is-scrolled .header-logo-link .logo-main.logo-light,
+  .header-area.is-scrolled .logo-main.logo-light,
+  .header-logo-link .logo-main.logo-light {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .header-area.is-scrolled .header-logo-link .logo-main.logo-dark,
+  .header-area.is-scrolled .logo-main.logo-dark,
+  .header-logo-link .logo-main.logo-dark {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Light theme: show black logo */
+  html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-logo-link .logo-main.logo-dark,
+  html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-main.logo-dark,
+  html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-dark {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-logo-link .logo-main.logo-light,
+  html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-main.logo-light,
+  html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
   }
 
   .header-zone-center {
@@ -702,15 +751,19 @@ html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-container {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-dark {
-  display: none !important;
+html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-icon {
+  filter: invert(1) brightness(0.2);
 }
 
-html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
+html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-dark {
   display: block !important;
 }
 
-@media (max-width: 991px) {
+html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
+  display: none !important;
+}
+
+@media (max-width: 1199px) {
   html[tp-theme=tp-theme-light] .header-container {
     background-color: rgba(255, 255, 255, 0.94);
     border-color: rgba(2, 11, 24, 0.12);
