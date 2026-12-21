@@ -268,5 +268,59 @@
 }
 
 /* Responsive spacing overrides */
-/* (None declared in legacy spacing.css; active spacing utilities are viewport-invariant) */
+@media (max-width: 991px) {
+  .pt-110,
+  .pt-115,
+  .pt-120 {
+    padding-top: 80px;
+  }
+
+  .pt-150 {
+    padding-top: 100px;
+  }
+
+  .pt-195 {
+    padding-top: 120px;
+  }
+
+  .pb-80 {
+    padding-bottom: 56px;
+  }
+
+  .pb-100,
+  .pb-105,
+  .pb-110,
+  .pb-120,
+  .pb-125 {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pt-110,
+  .pt-115,
+  .pt-120 {
+    padding-top: 60px;
+  }
+
+  .pt-150 {
+    padding-top: 75px;
+  }
+
+  .pt-195 {
+    padding-top: 80px;
+  }
+
+  .pb-80 {
+    padding-bottom: 40px;
+  }
+
+  .pb-100,
+  .pb-105,
+  .pb-110,
+  .pb-120,
+  .pb-125 {
+    padding-bottom: 60px;
+  }
+}
 

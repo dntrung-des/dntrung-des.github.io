@@ -3,15 +3,7 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Case Navigation Preserved Rules
-   -------------------------------------------------------------------------- */
-/* Preserved case study navigation rule */
-.postbox-details__area .porfolio-details__navigation-wrap {
-  margin-top: 0px;
-}
-
-/* --------------------------------------------------------------------------
-   2. Case Navigation Layout & Links
+   1. Case Navigation Layout & Links
    -------------------------------------------------------------------------- */
 .porfolio-details__navigation-wrap {
   margin-top: 350px;
@@ -98,12 +90,8 @@ only screen and (min-width: 576px) and (max-width: 767px),
   }
 }
 
-.porfolio-details__navigation-area .porfolio-details__navigation-wrap {
-  margin-top: 0;
-}
-
 /* --------------------------------------------------------------------------
-   3. Case Navigation Bar SVG Icons
+   2. Case Navigation Bar SVG Icons
    -------------------------------------------------------------------------- */
 .porfolio-details__navigation-bar span svg .path-1 {
   color: var(--tp-common-white);
@@ -134,13 +122,5 @@ html[tp-theme=tp-theme-light] .porfolio-details__navigation-bar span svg .path-1
 }
 
 html[tp-theme=tp-theme-light] .porfolio-details__navigation-bar span svg .path-2 {
-  color: var(--tp-common-black);
-}
-
-html[tp-theme=tp-theme-light] .porfolio-details__navigation-bar-2 span svg .path-1 {
-  color: var(--tp-common-black);
-}
-
-html[tp-theme=tp-theme-light] .porfolio-details__navigation-bar-2 span svg .path-2 {
   color: var(--tp-common-black);
 }

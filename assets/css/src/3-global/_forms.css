@@ -26,11 +26,8 @@
   padding-right: 30px;
   position: relative;
   text-align: left !important;
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  transition: border-color 0.2s ease-in-out;
   -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
   white-space: nowrap;
   width: auto;
@@ -55,32 +52,19 @@
   color: var(--tp-common-white);
   font-weight: 500;
   pointer-events: none;
-  -webkit-transition: all 0.15s ease-in-out;
-  transition: all 0.15s ease-in-out;
+  transition: transform 0.15s ease-in-out, border-color 0.15s ease-in-out;
   margin-top: 0;
   transform-origin: center;
-  -webkit-transform: translateY(-50%);
-  -moz-transform: translateY(-50%);
-  -ms-transform: translateY(-50%);
-  -o-transform: translateY(-50%);
   transform: translateY(-50%);
 }
 
 .nice-select.open::after {
-  -webkit-transform: translateY(-50%) rotate(-180deg);
-  -moz-transform: translateY(-50%) rotate(-180deg);
-  -ms-transform: translateY(-50%) rotate(-180deg);
-  -o-transform: translateY(-50%) rotate(-180deg);
   transform: translateY(-50%) rotate(-180deg);
 }
 
 .nice-select.open .list {
   opacity: 1;
   pointer-events: auto;
-  -webkit-transform: perspective(300px) rotateX(0deg);
-  -moz-transform: perspective(300px) rotateX(0deg);
-  -ms-transform: perspective(300px) rotateX(0deg);
-  -o-transform: perspective(300px) rotateX(0deg);
   transform: perspective(300px) rotateX(0deg);
 }
 
@@ -142,19 +126,9 @@
   position: absolute;
   top: 100%;
   left: 0;
-  -webkit-transform-origin: top;
-  -ms-transform-origin: top;
   transform-origin: top;
-  -webkit-transform: perspective(300px) rotateX(-18deg);
-  -moz-transform: perspective(300px) rotateX(-18deg);
-  -ms-transform: perspective(300px) rotateX(-18deg);
-  -o-transform: perspective(300px) rotateX(-18deg);
   transform: perspective(300px) rotateX(-18deg);
-  -webkit-transition: all 0.1s ease-out;
-  -moz-transition: all 0.1s ease-out;
-  -ms-transition: all 0.1s ease-out;
-  -o-transition: all 0.1s ease-out;
-  transition: all 0.1s ease-out;
+  transition: opacity 0.1s ease-out, transform 0.1s ease-out;
   z-index: 9;
 }
 
@@ -168,8 +142,7 @@
   padding-left: 18px;
   padding-right: 29px;
   text-align: left;
-  -webkit-transition: all 0.2s;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s;
   color: var(--tp-common-white);
 }
 
@@ -238,7 +211,7 @@
   justify-content: center;
   margin: 0;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .tp-contact-2__top-info a img {
@@ -350,8 +323,6 @@
 
 .tp-contact-2__input {
   position: relative;
-  transition: all 0.3s ease-out 0s;
-  transition-delay: 0.5s;
 }
 
 .tp-contact-2__input::after {
@@ -362,8 +333,7 @@
   width: 100%;
   height: 1px;
   background-color: rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease-out 0s;
-  transition-delay: 0.3s;
+  transition: background-color 0.3s ease-out 0.3s;
 }
 
 .tp-contact-2__input input {
@@ -431,8 +401,6 @@
 
 .tp-contact-2__textarea {
   position: relative;
-  transition: all 0.3s ease-out 0s;
-  transition-delay: 0.5s;
   margin-bottom: 40px;
 }
 
@@ -444,8 +412,7 @@
   width: 100%;
   height: 1px;
   background-color: rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease-out 0s;
-  transition-delay: 0.3s;
+  transition: background-color 0.3s ease-out 0.3s;
 }
 
 .tp-contact-2__textarea textarea {
@@ -566,7 +533,7 @@
   font-family: var(--tp-ff-body);
   color: rgba(255, 255, 255, 0.75);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
   display: flex;
   align-items: center;
 }
@@ -585,9 +552,13 @@
 .tp-contact-2__select .nice-select span.current {
   font-weight: 400;
   font-size: 17px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--tp-common-white);
   display: block;
   line-height: 40px;
+}
+
+.tp-contact-2__select .nice-select:has(.option[data-value=""].selected) span.current {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .tp-contact-2__select .nice-select .list {
@@ -620,8 +591,7 @@
   width: 100%;
   height: 1px;
   background-color: rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease-out 0s;
-  transition-delay: 0.3s;
+  transition: background-color 0.3s ease-out 0.3s;
 }
 
 .tp-contact-2__select::after {
@@ -672,7 +642,7 @@
 .tp-contact-2__status {
   font-size: 15px;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease, color 0.3s ease;
 }
 
 button.tp-btn-pink-large {
@@ -767,6 +737,10 @@ html[tp-theme=tp-theme-light] .tp-contact-2__select:focus-within::after {
 
 html[tp-theme=tp-theme-light] .tp-contact-2__select .nice-select span.current {
   color: var(--tp-common-black-5);
+}
+
+html[tp-theme=tp-theme-light] .tp-contact-2__select .nice-select:has(.option[data-value=""].selected) span.current {
+  color: #A5A5B4;
 }
 
 html[tp-theme=tp-theme-light] .tp-contact-2__select .nice-select .list,

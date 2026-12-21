@@ -1,0 +1,32 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_2225_823" fill="url(#paint0_linear_2225_823)"/>
+<use xlink:href="#stroke0_2225_823" fill="url(#paint1_linear_2225_823)"/>
+<path d="M5 7.70371C5 4.55364 7.55364 2 10.7037 2H26.3889C27.9639 2 29.2407 3.27682 29.2407 4.85185V46.2037C29.2407 47.7787 27.9639 49.0556 26.3889 49.0556H7.85185C6.27682 49.0556 5 47.7787 5 46.2037V7.70371Z" fill="url(#paint2_linear_2225_823)"/>
+<use xlink:href="#stroke1_2225_823" fill="url(#paint3_linear_2225_823)"/>
+<use xlink:href="#stroke1_2225_823" fill="url(#paint4_linear_2225_823)"/>
+<path d="M10.7037 79C7.55364 79 5 76.4464 5 73.2963L5 54.7593L42.0741 54.7593C43.6491 54.7593 44.9259 56.0361 44.9259 57.6111L44.9259 76.1481C44.9259 77.7232 43.6491 79 42.0741 79L10.7037 79Z" fill="url(#paint5_linear_2225_823)"/>
+<defs>
+<linearGradient id="paint0_linear_2225_823" x1="74.1937" y1="15.7166" x2="48.2302" y2="7.73217" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2225_823" x1="74.1937" y1="15.7166" x2="48.2302" y2="7.73217" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7749FF"/>
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2225_823" x1="18.7166" y1="2.79755" x2="7.98665" y2="32.4023" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<linearGradient id="paint3_linear_2225_823" x1="64.3462" y1="32.742" x2="53.6163" y2="62.3467" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<linearGradient id="paint4_linear_2225_823" x1="64.3462" y1="32.742" x2="53.6163" y2="62.3467" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7749FF"/>
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<linearGradient id="paint5_linear_2225_823" x1="5.67671" y1="65.2834" x2="31.6402" y2="73.2678" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#5E28FF"/>
+</linearGradient>
+<path id="stroke0_2225_823" d="M50.6296 2C64.0174 2 74.8704 12.853 74.8704 26.2407L37.7963 26.2407C36.2213 26.2407 34.9444 24.9639 34.9444 23.3889L34.9444 4.85185C34.9444 3.27682 36.2213 2 37.7963 2L50.6296 2Z"/>
+<path id="stroke1_2225_823" d="M50.6296 34.7963C50.6296 33.2213 51.9065 31.9445 53.4815 31.9445H72.0185C73.5936 31.9445 74.8704 33.2213 74.8704 34.7963V54.7593C74.8704 68.1471 64.0174 79 50.6296 79V34.7963Z"/>
+</defs>
+</svg>

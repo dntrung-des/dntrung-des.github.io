@@ -98,6 +98,10 @@
   margin-bottom: 18px;
 }
 
+.tp-skill-icon img {
+  width: auto;
+}
+
 .tp-skill-count {
   font-size: 30px;
   font-weight: 600;

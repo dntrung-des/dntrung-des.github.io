@@ -28,7 +28,9 @@
 			var ovrl = id("loading"),
 				prog = id("tp-loading-line"),
 				number = id("tp-loading-number"),
-				img = document.images,
+				img = Array.prototype.filter.call(document.images, function (el) {
+					return el.getAttribute("loading") !== "lazy" && el.offsetParent !== null;
+				}),
 				c = 0,
 				tot = img.length;
 			if (!ovrl || !prog || !number) return;
@@ -49,10 +51,12 @@
 				}, 100);
 			}
 			for (var i = 0; i < tot; i++) {
-				var tImg = new Image();
-				tImg.onload = imgLoaded;
-				tImg.onerror = imgLoaded;
-				tImg.src = img[i].src;
+				if (img[i].complete) {
+					imgLoaded();
+				} else {
+					img[i].addEventListener("load", imgLoaded, { once: true });
+					img[i].addEventListener("error", imgLoaded, { once: true });
+				}
 			}
 		}
 		document.addEventListener('DOMContentLoaded', loadbar, false);
@@ -152,11 +156,7 @@
 				if (currentScrollY <= scrollThreshold) {
 					header.classList.remove('is-scrolled');
 				} else {
-					if (currentScrollY < lastScrollY - 2) {
-						header.classList.remove('is-scrolled');
-					} else if (currentScrollY > lastScrollY + 2) {
-						header.classList.add('is-scrolled');
-					}
+					header.classList.add('is-scrolled');
 				}
 				lastScrollY = currentScrollY;
 				updateActiveNav();

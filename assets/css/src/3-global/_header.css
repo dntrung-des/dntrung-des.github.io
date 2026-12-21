@@ -12,36 +12,40 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 56px;
+  height: 68px;
   display: flex;
   justify-content: center;
   z-index: 10000;
   pointer-events: none;
-  transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .header-container {
   box-sizing: border-box;
   width: 90%;
   max-width: 1240px;
-  height: 56px;
+  height: 68px;
   padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   pointer-events: auto;
   background: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   box-shadow: none;
-  transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              gap 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              -webkit-backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* --------------------------------------------------------------------------
@@ -56,9 +60,11 @@
 .header-logo-link {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   border-radius: var(--radius-md);
   outline: none;
+  transition: gap 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .header-logo-link:hover {
@@ -70,60 +76,36 @@
   outline-offset: 4px;
 }
 
-/* Full horizontal brand logo at top state */
-.header-logo-link .logo-main {
-  display: block;
-  height: 40px;
-  width: auto;
-  max-width: 160px;
-  opacity: 1;
-  visibility: visible;
-  transform: scale(1);
-  transform-origin: left center;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.4s;
-}
-
-/* Theme-specific logo switching (Clean asset rendering, no invert artifacts) */
-/* Default / Dark theme: show white-text logo (logo-light), hide black-text logo (logo-dark) */
-.header-logo-link .logo-main.logo-light {
-  display: block !important;
-}
-
-.header-logo-link .logo-main.logo-dark {
-  display: none !important;
-}
-
-/* Light theme: show black-text logo (logo-dark), hide white-text logo (logo-light) */
-html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-dark {
-  display: block !important;
-}
-
-html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
-  display: none !important;
-}
-
-/* Compact monogram icon mark for scrolled dock */
+/* Icon mark (always visible at top & when scrolled) */
 .header-logo-link .logo-icon {
   display: block;
-  height: 34px;
-  width: 34px;
-  max-width: 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(0.8);
-  transform-origin: center center;
+  height: 38px;
+  width: 38px;
   border-radius: var(--radius-circle);
   object-fit: contain;
-  pointer-events: none;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Brand text next to icon at top state, hidden when scrolled */
+.header-logo-link .logo-text {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-accent);
+  white-space: nowrap;
+  max-width: 140px;
+  opacity: 1;
+  visibility: visible;
   overflow: hidden;
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.45s;
+  transition: opacity 0.35s ease,
+              max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.35s;
 }
 
 /* --------------------------------------------------------------------------
@@ -153,14 +135,14 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
 .header-zone-center {
   display: flex;
   align-items: center;
-  height: 48px;
-  background: rgba(15, 24, 62, 0.75);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  height: 52px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   padding: 3px 6px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
   transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -242,6 +224,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 92px;
   height: 44px;
   line-height: 44px;
   padding: 0 14px 0 20px;
@@ -260,7 +243,13 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   z-index: 1;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-  transition: color 0.35s ease, border-color 0.35s ease, height 0.4s cubic-bezier(0.16, 1, 0.3, 1), line-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.35s ease,
+              border-color 0.35s ease,
+              width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              line-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* White background pill by default */
@@ -279,11 +268,14 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
 
 .header-container .tp-btn-white span.text {
   position: relative;
+  display: inline-block;
   margin-left: 0;
   margin-right: 21px;
   font-weight: 700;
   color: inherit;
-  transition: color 0.35s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: color 0.35s ease, opacity 0.3s ease, max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), margin 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .header-container .tp-btn-white span.text::after {
@@ -356,14 +348,14 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
    -------------------------------------------------------------------------- */
 .header-area.is-scrolled {
   top: 0.75rem;
-  height: 48px;
+  height: 60px;
 }
 
 .header-area.is-scrolled .header-container {
-  max-width: 580px;
-  height: 48px;
-  padding: 4px 8px;
-  background-color: rgba(11, 18, 47, 0.88);
+  max-width: 520px;
+  height: 60px;
+  padding: 6px 12px;
+  background-color: rgba(11, 18, 47, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-color: rgba(255, 255, 255, 0.12);
@@ -371,25 +363,21 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   gap: 0;
 }
 
-/* Smooth logo transformation into compact icon */
-.header-area.is-scrolled .logo-main {
+/* Hide brand text when scrolled, leaving only icon */
+.header-area.is-scrolled .header-logo-link {
+  gap: 0;
+}
+
+.header-area.is-scrolled .logo-text {
   opacity: 0;
   max-width: 0;
-  width: 0;
   visibility: hidden;
-  transform: scale(0.85);
   pointer-events: none;
-  overflow: hidden;
 }
 
 .header-area.is-scrolled .logo-icon {
-  opacity: 1;
-  max-width: 36px;
-  height: 36px;
-  width: 36px;
-  visibility: visible;
-  transform: scale(1);
-  pointer-events: auto;
+  width: 38px;
+  height: 38px;
 }
 
 /* Dividers smoothly fade and reveal */
@@ -397,7 +385,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   opacity: 1;
   visibility: visible;
   max-width: 1px;
-  height: 28px;
+  height: 30px;
   margin: 0 10px;
 }
 
@@ -410,32 +398,37 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   border: none;
   box-shadow: none;
   padding: 0;
-  height: 40px;
+  height: 46px;
 }
 
 .header-area.is-scrolled .header-nav-link {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 14px;
   font-size: 14.5px;
 }
 
-/* Scrolled compact CTA button */
+/* Scrolled compact CTA button: icon-only download circle */
 .header-area.is-scrolled .header-container .tp-btn-white {
-  height: 40px;
-  line-height: 40px;
-  padding: 0 12px 0 16px;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  padding: 0;
   font-size: 14px;
   box-shadow: none;
   margin-top: 0 !important;
+  border-radius: 50%;
 }
 
 .header-area.is-scrolled .header-container .tp-btn-white span.text {
-  margin-right: 18px;
+  opacity: 0;
+  max-width: 0;
+  margin-right: 0;
+  pointer-events: none;
 }
 
 .header-area.is-scrolled .header-container .tp-btn-white:hover::after {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
 }
 
@@ -449,15 +442,15 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
 @media (max-width: 1199px) {
   .header-area {
     top: 0.65rem;
-    height: 52px;
+    height: 60px;
   }
 
   .header-container {
     width: calc(100% - 24px);
     max-width: 440px;
-    height: 52px;
+    height: 60px;
     padding: 6px 14px;
-    background: rgba(11, 18, 47, 0.88);
+    background: rgba(11, 18, 47, 0.8);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-color: rgba(255, 255, 255, 0.12);
@@ -466,7 +459,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
 
   .header-area.is-scrolled .header-container {
     max-width: 440px;
-    height: 52px;
+    height: 60px;
     padding: 6px 14px;
   }
 
@@ -474,63 +467,25 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
     display: none !important;
   }
 
-  /* Ensure logo is always clearly visible on mobile & tablet even when scrolled */
-  .header-area.is-scrolled .logo-main,
-  .header-area.is-scrolled .header-logo-link .logo-main,
-  .header-logo-link .logo-main {
-    opacity: 1 !important;
-    visibility: visible !important;
-    max-width: 130px !important;
-    width: auto !important;
-    height: 34px !important;
-    transform: none !important;
-    pointer-events: auto !important;
-    overflow: visible !important;
-    margin: 0 !important;
+  /* Keep icon + brand text visible on mobile & tablet even when scrolled */
+  .header-area.is-scrolled .header-logo-link,
+  .header-logo-link {
+    gap: 10px;
   }
 
   .header-area.is-scrolled .logo-icon,
-  .header-area.is-scrolled .header-logo-link .logo-icon,
   .header-logo-link .logo-icon {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    width: 0 !important;
-    max-width: 0 !important;
+    width: 34px;
+    height: 34px;
   }
 
-  /* Dark theme (default): show white logo */
-  .header-area.is-scrolled .header-logo-link .logo-main.logo-light,
-  .header-area.is-scrolled .logo-main.logo-light,
-  .header-logo-link .logo-main.logo-light {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  .header-area.is-scrolled .header-logo-link .logo-main.logo-dark,
-  .header-area.is-scrolled .logo-main.logo-dark,
-  .header-logo-link .logo-main.logo-dark {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-
-  /* Light theme: show black logo */
-  html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-logo-link .logo-main.logo-dark,
-  html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-main.logo-dark,
-  html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-dark {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-logo-link .logo-main.logo-light,
-  html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-main.logo-light,
-  html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
+  .header-area.is-scrolled .logo-text,
+  .header-logo-link .logo-text {
+    opacity: 1;
+    visibility: visible;
+    max-width: 140px;
+    font-size: 18px;
+    pointer-events: auto;
   }
 
   .header-zone-center {
@@ -549,7 +504,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
   .header-mobile-menu {
     display: block;
     position: fixed;
-    top: calc(0.65rem + 62px);
+    top: calc(0.65rem + 68px);
     left: 12px;
     right: 12px;
     max-width: 440px;
@@ -628,15 +583,17 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
     padding-top: 12px;
   }
 
-  .mobile-cv-btn {
+  .header-mobile-menu .mobile-cv-btn {
     position: relative;
     display: flex !important;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
+    height: auto;
+    line-height: 1.2;
     min-height: 48px;
     padding: 0 20px;
-    padding-right: 16px;
     background-color: transparent;
     color: var(--tp-dark-black-4);
     font-family: var(--font-body);
@@ -649,7 +606,7 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
     transition: color 0.35s ease;
   }
 
-  .mobile-cv-btn::after {
+  .header-mobile-menu .mobile-cv-btn::after {
     content: "";
     position: absolute;
     right: 0;
@@ -662,16 +619,17 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
     transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .mobile-cv-btn span.text {
+  .header-mobile-menu .mobile-cv-btn span.text {
     font-weight: 700;
     color: inherit;
+    margin: 0;
   }
 
-  .mobile-cv-btn span.text::after {
+  .header-mobile-menu .mobile-cv-btn span.text::after {
     display: none !important;
   }
 
-  .mobile-cv-btn svg {
+  .header-mobile-menu .mobile-cv-btn svg {
     color: var(--tp-dark-black-4);
     transition: transform 0.3s ease;
   }
@@ -694,10 +652,14 @@ html[tp-theme="tp-theme-light"] .header-logo-link .logo-main.logo-light {
 /* --------------------------------------------------------------------------
    8. Light Theme Overrides
    -------------------------------------------------------------------------- */
+html[tp-theme=tp-theme-light] .header-logo-link .logo-icon {
+  content: url("/assets/img/logo/logo_light.svg");
+}
+
 html[tp-theme=tp-theme-light] .header-zone-center {
-  background-color: rgba(255, 255, 255, 0.88);
-  border-color: rgba(2, 11, 24, 0.1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 html[tp-theme=tp-theme-light] .header-nav-link {
@@ -746,26 +708,14 @@ html[tp-theme=tp-theme-light] .header-dock-divider {
 }
 
 html[tp-theme=tp-theme-light] .header-area.is-scrolled .header-container {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.8);
   border-color: rgba(2, 11, 24, 0.12);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-html[tp-theme=tp-theme-light] .header-area.is-scrolled .logo-icon {
-  filter: invert(1) brightness(0.2);
-}
-
-html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-dark {
-  display: block !important;
-}
-
-html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
-  display: none !important;
-}
-
 @media (max-width: 1199px) {
   html[tp-theme=tp-theme-light] .header-container {
-    background-color: rgba(255, 255, 255, 0.94);
+    background-color: rgba(255, 255, 255, 0.8);
     border-color: rgba(2, 11, 24, 0.12);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
@@ -797,19 +747,19 @@ html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
     border-top-color: rgba(2, 11, 24, 0.1);
   }
 
-  html[tp-theme=tp-theme-light] .mobile-cv-btn {
-    color: #ffffff;
+  html[tp-theme=tp-theme-light] .header-mobile-menu .mobile-cv-btn {
+    color: var(--color-text-primary);
   }
 
-  html[tp-theme=tp-theme-light] .mobile-cv-btn::after {
+  html[tp-theme=tp-theme-light] .header-mobile-menu .mobile-cv-btn::after {
     background-color: var(--color-text-primary);
   }
 
-  html[tp-theme=tp-theme-light] .mobile-cv-btn svg {
+  html[tp-theme=tp-theme-light] .header-mobile-menu .mobile-cv-btn svg {
     color: #ffffff;
   }
 
-  html[tp-theme=tp-theme-light] .mobile-cv-btn:hover {
+  html[tp-theme=tp-theme-light] .header-mobile-menu .mobile-cv-btn:hover {
     color: var(--color-text-primary);
   }
 }
@@ -826,7 +776,7 @@ html[tp-theme=tp-theme-light] .header-logo-link .logo-main.logo-light {
   .tp-btn-white,
   .tp-btn-white::after,
   .header-dock-divider,
-  .logo-main,
+  .logo-text,
   .logo-icon,
   .header-mobile-menu,
   .hamburger-line {

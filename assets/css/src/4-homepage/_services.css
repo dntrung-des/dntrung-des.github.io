@@ -104,13 +104,6 @@
 /* --------------------------------------------------------------------------
    2. Services Capsule Matter.js Area & Background Scrolling Text
    -------------------------------------------------------------------------- */
-.tp-services-bottom-text {
-  position: absolute;
-  bottom: -43px;
-  left: 0;
-  right: 0;
-}
-
 .tp-services-top-text {
   position: absolute;
   top: 1rem;
@@ -118,7 +111,6 @@
   right: 0;
 }
 
-.tp-services-bottom-text p,
 .tp-services-top-text p {
   font-family: var(--tp-ff-abril);
   text-align: center;
@@ -133,9 +125,6 @@
 }
 
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .tp-services-bottom-text p {
-    font-size: 230px;
-  }
   .tp-services-top-text p {
     font-size: 230px;
   }
@@ -170,7 +159,9 @@
 
 @media (max-width: 767px) {
   .tp-service-3__circle-img {
-    right: 30px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
 }
 
@@ -239,159 +230,9 @@
   z-index: -1;
 }
 
-@media only screen and (min-width: 768px) and (max-width: 991px) {
-  .tp-service-3__title-box {
-    margin-bottom: 70px;
-  }
-}
-
-@media (max-width: 767px) {
-  .tp-service-3__title-box {
-    margin-bottom: 40px;
-  }
-}
-
-.tp-service-3__title-box p {
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 26px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
-  .tp-service-3__title-box p {
-    font-size: 16px;
-  }
-
-  .tp-service-3__title-box p br {
-    display: none;
-  }
-}
-
-.tp-service-3__right-wrap {
-  padding-left: 70px;
-}
-
-@media only screen and (min-width: 768px) and (max-width: 991px),
-(max-width: 767px) {
-  .tp-service-3__right-wrap {
-    padding-left: 0;
-  }
-}
-
-.tp-service-3__item {
-  background: #2D3866;
-  border-radius: 30px;
-  display: inline-flex;
-  padding: 60px 70px;
-  box-shadow: 0px -8px 0px 0px #172351;
-}
-
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .tp-service-3__item {
-    padding: 40px 30px;
-  }
-}
-
-@media (max-width: 767px) {
-  .tp-service-3__item {
-    padding: 40px 30px;
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 767px) {
-  .tp-service-3__icon {
-    margin-bottom: 30px;
-  }
-}
-
-.tp-service-3__icon span {
-  margin-right: 50px;
-  display: inline-block;
-}
-
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .tp-service-3__icon span {
-    margin-right: 35px;
-  }
-}
-
-.tp-service-3__content-title {
-  font-weight: 500;
-  font-size: 34px;
-  line-height: 1.1;
-  color: var(--tp-common-white);
-  margin-bottom: 16px;
-}
-
-.tp-service-3__content p {
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 28px;
-}
-
-@media only screen and (min-width: 1200px) and (max-width: 1399px),
-only screen and (min-width: 992px) and (max-width: 1199px) {
-  .tp-service-3__content p br {
-    display: none;
-  }
-}
-
-.tp-service-3__content-tag span {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 100px;
-  display: inline-block;
-  height: 30px;
-  line-height: 29px;
-  padding: 0px 20px;
-  font-weight: 500;
-  font-size: 13px;
-  color: #FFFFFF;
-}
-
-.tp-service-3__btn-box a {
-  height: 56px;
-  line-height: 56px;
-  background: #4C40F7;
-  border-radius: 30px;
-  width: 100%;
-  padding: 0 20px;
-  display: inline-block;
-  text-align: center;
-  font-weight: 400;
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-@media (max-width: 767px) {
-  .tp-service-3__btn-box a {
-    font-size: 13px;
-  }
-}
-
-.tp-service-3__btn-box a span {
-  font-weight: 500;
-  font-size: 18px;
-  color: #FFFFFF;
-  text-decoration: underline;
-}
-
-@media (max-width: 767px) {
-  .tp-service-3__btn-box a span {
-    font-size: 14px;
-  }
-}
-
-/*----------------------------------------*/
-
 /* --------------------------------------------------------------------------
    3. Services Light Theme Overrides
    -------------------------------------------------------------------------- */
-html[tp-theme=tp-theme-light] .tp-services-bottom-text p,
 html[tp-theme=tp-theme-light] .tp-services-top-text p {
   color: #312be4;
   opacity: 0.04;

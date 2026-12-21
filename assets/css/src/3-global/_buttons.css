@@ -5,45 +5,27 @@
    ========================================================================== */
 
 /* Button Transitions */
-.tp-btn-black-lg span,
+.tp-btn-black-lg span {
+  transition: transform 0.3s ease-out;
+}
+
 .tp-btn-white span.text::after,
+.tp-btn-blue span.text::after {
+  transition: width 0.3s ease-out, background-color 0.3s ease-out;
+}
+
 .tp-btn-white::after,
-.tp-btn-blue span.text::after,
-.tp-btn-blue::after,
-.back-to-top-wrapper,
+.tp-btn-blue::after {
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
+}
+
 .transition-3 {
-  -webkit-transition: all 0.3s ease-out;
-  -moz-transition: all 0.3s ease-out;
-  -ms-transition: all 0.3s ease-out;
-  -o-transition: all 0.3s ease-out;
-  transition: all 0.3s ease-out;
+  transition: color 0.3s ease-out, background-color 0.3s ease-out, border-color 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
 }
 
 /* Button SVG Vertical Alignment */
-.tp-btn svg,
 .tp-btn-border-md span svg {
-  -webkit-transform: translateY(-2px);
-  -moz-transform: translateY(-2px);
-  -ms-transform: translateY(-2px);
-  -o-transform: translateY(-2px);
   transform: translateY(-2px);
-}
-
-/* Base Button (tp-btn) */
-.tp-btn {
-  display: inline-block;
-  font-family: var(--tp-ff-jost);
-  font-weight: 400;
-  font-size: 16px;
-  background-color: var(--tp-common-black);
-  padding: 9px 26px;
-  color: var(--tp-common-white);
-  border: 1px solid var(--tp-common-black);
-}
-
-.tp-btn:hover {
-  color: var(--tp-common-black);
-  background-color: transparent;
 }
 
 /* Pink Large Pill Button (tp-btn-pink-large) */
@@ -251,7 +233,7 @@
   height: 1px;
   background-color: var(--tp-common-white);
   z-index: -1;
-  transition: all 0.3s ease-out;
+  transition: width 0.3s ease-out, background-color 0.3s ease-out;
 }
 
 .tp-btn-blue span.icon {
@@ -268,7 +250,7 @@
   background-color: var(--tp-theme-primary);
   z-index: -1;
   border-radius: 100px;
-  transition: width 0.3s ease-out, background-color 0.3s ease-out;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
 }
 
 .tp-btn-blue:hover {
@@ -278,6 +260,7 @@
 
 .tp-btn-blue:hover::after {
   width: 64px;
+  border-radius: 50%;
 }
 
 /* Border Medium Pill Button (tp-btn-border-md) */

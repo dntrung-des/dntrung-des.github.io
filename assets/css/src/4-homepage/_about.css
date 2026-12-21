@@ -75,47 +75,6 @@
   }
 }
 
-.tp-about-thumb-bg-shape {
-  top: 17px;
-  z-index: -1;
-  opacity: 0.3;
-}
-
-.tp-about-award {
-  padding: 19px 26px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  margin-bottom: 30px;
-}
-
-.tp-about-award-icon span {
-  font-size: 36px;
-  color: var(--tp-common-white);
-}
-
-.tp-about-award-icon span img {
-  -webkit-transform: translateY(-5px);
-  -moz-transform: translateY(-5px);
-  -ms-transform: translateY(-5px);
-  -o-transform: translateY(-5px);
-  transform: translateY(-5px);
-}
-
-.tp-about-award-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--tp-common-white);
-  margin-bottom: 4px;
-  line-height: 1;
-}
-
-.tp-about-award-content p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1;
-  margin-bottom: 0;
-}
-
 .tp-about-desc-content p {
   font-size: 26px;
   color: rgba(255, 255, 255, 0.5);
@@ -143,15 +102,7 @@
   font-weight: 800;
   font-size: 18px;
   line-height: 0.93;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
-  background-image: -webkit-linear-gradient(90.68deg, #d271f5 8.59%, #312be4 86.19%);
-  background-image: -moz-linear-gradient(90.68deg, #d271f5 8.59%, #312be4 86.19%);
-  background-image: -ms-linear-gradient(90.68deg, #d271f5 8.59%, #312be4 86.19%);
-  background-image: -o-linear-gradient(90.68deg, #d271f5 8.59%, #312be4 86.19%);
-  background-image: linear-gradient(90.68deg, #d271f5 8.59%, #312be4 86.19%);
+  color: rgba(255, 255, 255, 0.6);
   margin-bottom: 4px;
 }
 
@@ -182,6 +133,7 @@ html[tp-theme=tp-theme-light] .tp-about-inner-border {
   background-color: var(--tp-common-black-5);
 }
 
+html[tp-theme=tp-theme-light] .tp-about-fact-item h4,
 html[tp-theme=tp-theme-light] .tp-about-fact-item p {
   color: var(--tp-common-black-5);
 }

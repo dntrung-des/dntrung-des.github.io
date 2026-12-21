@@ -32,10 +32,3 @@ html[tp-theme="tp-theme-light"] body,
 html[tp-theme="tp-theme-light"] #smooth-wrapper {
   background-color: var(--color-canvas);
 }
-
-/* --------------------------------------------------------------------------
-   Global Cursor Light Mode Inversion
-   -------------------------------------------------------------------------- */
-html[tp-theme="tp-theme-light"] #awesome-cursor-circle {
-  background-color: var(--tp-common-black-5);
-}

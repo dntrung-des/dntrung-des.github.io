@@ -7,16 +7,3 @@
 #smooth-content {
   will-change: transform;
 }
-
-.scroll-contents {
-  overflow: hidden;
-  cursor: default !important;
-}
-
-.scale-up .scroll-contents {
-  cursor: grabbing !important;
-}
-
-.scrollbar-tracks {
-  background: transparent !important;
-}
