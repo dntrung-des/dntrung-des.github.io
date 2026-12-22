@@ -139,3 +139,44 @@ html[tp-theme=tp-theme-light] .tp-theme-toggle-slide {
   color: var(--tp-common-white);
   background-color: var(--tp-common-black-5, #171718);
 }
+
+/* --------------------------------------------------------------------------
+   Directional Circular View Transition (Sunrise / Sunset)
+   -------------------------------------------------------------------------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.tp-theme-transitioning,
+html.tp-theme-transitioning *,
+html.tp-theme-transitioning *::before,
+html.tp-theme-transitioning *::after {
+  transition: none !important;
+}
+
+html.tp-theme-to-light::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.tp-theme-to-light::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.tp-theme-to-dark::view-transition-old(root) {
+  z-index: 2;
+}
+
+html.tp-theme-to-dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
