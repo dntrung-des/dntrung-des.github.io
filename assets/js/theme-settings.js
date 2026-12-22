@@ -83,24 +83,29 @@
 			const transition = document.startViewTransition(applyScheme);
 			activeTransition = transition;
 
-			const clipStart = 'circle(0px at ' + origin.x + 'px ' + origin.y + 'px)';
-			const clipEnd = 'circle(' + endRadius + 'px at ' + origin.x + 'px ' + origin.y + 'px)';
+			const frames = [];
+			const steps = 24;
+			const curveAmp = 0.7;
+			for (let i = 0; i <= steps; i++) {
+				const t = i / steps;
+				const eased = t + (curveAmp / (2 * Math.PI)) * Math.sin(2 * Math.PI * t);
+				const radius = (isToLight ? eased : 1 - eased) * endRadius;
+				frames.push({
+					clipPath: 'circle(' + radius.toFixed(2) + 'px at ' + origin.x + 'px ' + origin.y + 'px)',
+					offset: t,
+				});
+			}
 
 			transition.ready.then(function () {
 				if (token !== transitionToken) return;
-				root.animate(
-					{
-						clipPath: isToLight ? [clipStart, clipEnd] : [clipEnd, clipStart],
-					},
-					{
-						duration: 700,
-						easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-						pseudoElement: isToLight
-							? '::view-transition-new(root)'
-							: '::view-transition-old(root)',
-						fill: 'both',
-					}
-				);
+				root.animate(frames, {
+					duration: 750,
+					easing: 'linear',
+					pseudoElement: isToLight
+						? '::view-transition-new(root)'
+						: '::view-transition-old(root)',
+					fill: 'both',
+				});
 			}).catch(function () {});
 
 			const cleanup = function () {
